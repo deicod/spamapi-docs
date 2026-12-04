@@ -239,11 +239,24 @@ no Composer installation is required.</p>
 <p>Protection stays off until it is enabled and a key is saved.</p>
 <h2 id="configure">Configure<a class="headerlink" href="#configure" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Enable SpamAPI</strong> turns protection on. The plugin then checks WordPress
-  comments and the submissions of every supported form plugin that is active.</li>
+<li><strong>Enable SpamAPI</strong> turns SpamAPI checks on according to the chosen
+  <strong>Operating Mode</strong>.</li>
+<li><strong>Operating Mode</strong> chooses whether SpamAPI enforces verdicts:</li>
+<li><strong>Active protection</strong> (the default) marks spam comments and checks
+    submissions for every supported form plugin that is active.</li>
+<li><strong>Observe only (passive mode)</strong> checks incoming WordPress comments, saves
+    SpamAPI's assessment (<code>_spamapi_result</code> and <code>prediction_ref</code>) and displays
+    it in the <strong>SpamAPI</strong> column of <strong>Comments</strong>, without changing comment
+    approval status, calling <code>wp_die</code>, or activating form-blocking integrations
+    (Contact Form 7, Gravity Forms, WPForms). Use this mode to evaluate SpamAPI
+    alongside another spam filter such as Akismet without affecting live
+    visitor traffic; optional <strong>Shared spam model</strong> participation continues to
+    attach prediction references to explicit manual moderation decisions.</li>
 <li><strong>Strictness Level</strong> applies to all checks: Lenient blocks only obvious spam,
   Balanced (the default) blocks likely spam, and Strict blocks anything
-  suspicious. Higher strictness may block more legitimate content.</li>
+  suspicious. Higher strictness may block more legitimate content. In Observe
+  only mode, strictness controls only how the <strong>SpamAPI</strong> column classifies
+  recorded scores.</li>
 </ul>
 <p>If SpamAPI can't be reached or returns an error, the comment or form
 submission goes through unchecked and the plugin writes the error to the PHP
