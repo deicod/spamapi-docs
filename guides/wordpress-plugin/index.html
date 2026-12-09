@@ -343,7 +343,12 @@ control. Storage failures leave a repair marker that workers process before
 sending any superseded enrollment or label. Deletion withdrawals take priority
 and can replace unsent labels when the queue is full; deleted-item watermarks
 remain until an accepted withdrawal or global opt-out so a failed local write can
-be retried.
+be retried. Running WordPress's <strong>Tools → Erase Personal Data</strong> invokes the
+plugin's registered eraser before core comment anonymization (with a defensive
+<code>wp_anonymize_comment</code> hook) to withdraw contributed examples across all comment
+statuses, retains an <code>erasure_pending</code> marker until the server acknowledges the
+withdrawal (or a global opt-out succeeds), and fails closed if withdrawal queuing,
+server opt-out confirmation, or a previous-connection withdrawal is still unresolved.
 Wait for the server status to show disabled before removing credentials
 or uninstalling. Deactivation/uninstall attempt withdrawal and clear local data;
 if offline or credentials are revoked, ask the account owner to confirm remote
