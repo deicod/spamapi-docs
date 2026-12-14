@@ -251,7 +251,9 @@ no Composer installation is required.</p>
     (Contact Form 7, Gravity Forms, WPForms). Use this mode to evaluate SpamAPI
     alongside another spam filter such as Akismet without affecting live
     visitor traffic; optional <strong>Shared spam model</strong> participation continues to
-    attach prediction references to explicit manual moderation decisions.</li>
+    attach prediction references to explicit manual moderation decisions,
+    including <strong>Confirm Spam (SpamAPI)</strong> for comments the other filter already
+    put in Spam (see <a href="#shared-model-contributions">Shared model contributions</a>).</li>
 <li><strong>Strictness Level</strong> applies to all checks: Lenient blocks only obvious spam,
   Balanced (the default) blocks likely spam, and Strict blocks anything
   suspicious. Higher strictness may block more legitimate content. In Observe
@@ -327,6 +329,22 @@ revisions, timestamps and an authorized prediction reference. Separate author
 names, email addresses, IPs and request headers are omitted. Text and hashes can
 still contain personal data. These examples go to dedicated storage for SpamAPI's
 shared statistical comment model; they do not fine-tune a hosted AI provider.</p>
+<p>Comments that another filter, such as Akismet, already put in <strong>Spam</strong> are not
+labels on their own: WordPress offers only <strong>Not Spam</strong> and <strong>Delete
+Permanently</strong> there, and automatic spam is never treated as a human review. With
+participation on, users who can moderate and edit a spam comment see <strong>Confirm
+Spam (SpamAPI)</strong> in its <strong>SpamAPI</strong> column. It queues a manual spam label for the
+current text, keeps the prediction reference, and leaves the comment's status and
+other spam filters untouched. Afterwards the column shows <em>Queued for training</em>,
+then <em>Confirmed for training</em>. Pingbacks, trackbacks and other non-comment types
+don't get the button, and neither do comments with a pending personal-data
+erasure (shown as <em>Erasure pending</em>). After an edit the comment can be confirmed
+again. The button calls <code>POST /wp-json/spamapi/v1/submit-spam/{id}</code>, which
+requires a moderator's REST nonce, answers <code>202</code> when queued and <code>200</code> for a
+repeat, and refuses with <code>409</code> when participation is off, when the comment isn't
+in Spam, or when an erasure is pending. Its <code>confirmation</code> field reports
+<code>queued</code> until the label has been delivered and <code>confirmed</code> afterwards, so a
+repeated request never claims delivery early.</p>
 <p>The prediction reference stays attached when WordPress only normalizes the
 comment as it saves it (unslashing, kses, link <code>rel</code> attributes, line endings) or
 when the minimized text is unchanged. It is dropped when another plugin rewrites
