@@ -327,6 +327,10 @@ revisions, timestamps and an authorized prediction reference. Separate author
 names, email addresses, IPs and request headers are omitted. Text and hashes can
 still contain personal data. These examples go to dedicated storage for SpamAPI's
 shared statistical comment model; they do not fine-tune a hosted AI provider.</p>
+<p>The prediction reference stays attached when WordPress only normalizes the
+comment as it saves it (unslashing, kses, link <code>rel</code> attributes, line endings) or
+when the minimized text is unchanged. It is dropped when another plugin rewrites
+the text before it is saved, or when the comment is edited later.</p>
 <p>Moderation queues contributions locally and makes no network call. The queue is
 bounded to 1,000 records and a seven-day event age; retries use backoff and server
 retry delays. Budget waits do not exhaust transient-failure retries. Scheduled
